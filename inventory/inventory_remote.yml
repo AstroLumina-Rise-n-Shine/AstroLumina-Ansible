@@ -3,11 +3,11 @@ all:
   children:
     control_planes:
       hosts:
-        rke2-cp-01:
+        rke2-qm-dev-cp-01:
           ansible_host: 192.168.100.210
     workers:
       hosts:
-        rke2-wk-01:
+        rke2-qm-dev-wk-01:
           ansible_host: 192.168.100.211
-        rke2-wk-02:
+        rke2-qm-dev-wk-02:
           ansible_host: 192.168.100.212

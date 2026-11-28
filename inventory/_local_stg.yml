@@ -1,0 +1,13 @@
+---
+all:
+  children:
+    control_planes:
+      hosts:
+        rke2-lbvrt-stg-cp-01:
+          ansible_host: 192.168.200.220
+    workers:
+      hosts:
+        rke2-lbvrt-stg-wk-01:
+          ansible_host: 192.168.200.221
+        rke2-lbvrt-stg-wk-02:
+          ansible_host: 192.168.200.222

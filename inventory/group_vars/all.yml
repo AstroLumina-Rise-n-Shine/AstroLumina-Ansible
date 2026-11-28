@@ -2,13 +2,13 @@
 # Variables for ALL hosts in the inventory
 
 cluster_name: astrolumina
-deployment_environment: production
 
-rke2_cp_01_hostname: "rke2-cp-01"
+# Dynamic hostnames based on inventory (first control_plane and first two workers)
+rke2_cp_01_hostname: "{{ groups['control_planes'][0] }}"
 rke2_cp_01_ip: "{{ hostvars[groups['control_planes'][0]]['ansible_default_ipv4']['address'] }}"
-rke2_wk_01_hostname: "rke2-wk-01"
+rke2_wk_01_hostname: "{{ groups['workers'][0] }}"
 rke2_wk_01_ip: "{{ hostvars[groups['workers'][0]]['ansible_default_ipv4']['address'] }}"
-rke2_wk_02_hostname: "rke2-wk-02"
+rke2_wk_02_hostname: "{{ groups['workers'][1] }}"
 rke2_wk_02_ip: "{{ hostvars[groups['workers'][1]]['ansible_default_ipv4']['address'] }}"
 
 etc_hosts_entries:

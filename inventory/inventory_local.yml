@@ -3,11 +3,11 @@ all:
   children:
     control_planes:
       hosts:
-        rke2-cp-01:
+        rke2-lbvrt-dev-cp-01:
           ansible_host: 192.168.200.210
     workers:
       hosts:
-        rke2-wk-01:
+        rke2-lbvrt-dev-wk-01:
           ansible_host: 192.168.200.211
-        rke2-wk-02:
+        rke2-lbvrt-dev-wk-02:
           ansible_host: 192.168.200.212
