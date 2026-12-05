@@ -25,7 +25,7 @@ etc_hosts_entries:
 # RKE2 Airgap - Global Variables
 # ============================================================
 
-rke2_version: "v1.36.0+rke2r1"
+rke2_version: "v1.37.3+rke2r1"
 rke2_arch: "amd64"
 
 rke2_token: "bbdf1f7c611f2d94ae2c556ef1287b1f4dada71ee5f9283be69b57798f5814b2"

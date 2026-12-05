@@ -9,7 +9,7 @@
 #   RKE2_VERSION=v1.31.5+rke2r1 ./scripts/download-artifacts.sh
 set -euo pipefail
 
-RKE2_VERSION="${RKE2_VERSION:-v1.36.0+rke2r1}"
+RKE2_VERSION="${RKE2_VERSION:-v1.37.3+rke2r1}"
 ARCH="${ARCH:-amd64}"
 OUTPUT_DIR="${OUTPUT_DIR:-./rke2-artifacts}"
 DOWNLOAD_URL="https://github.com/rancher/rke2/releases/download/${RKE2_VERSION}"
@@ -23,6 +23,19 @@ FILES=(
 
 echo "==> Downloading RKE2 ${RKE2_VERSION} (${ARCH}) artifacts..."
 mkdir -p "${OUTPUT_DIR}"
+
+# Reuse cached artifacts only when they belong to the requested RKE2 version.
+VERSION_MARKER="${OUTPUT_DIR}/.rke2-version"
+CACHED_VERSION="$(cat "${VERSION_MARKER}" 2>/dev/null || true)"
+if [[ "${CACHED_VERSION}" != "${RKE2_VERSION}" ]]; then
+  if [[ -n "${CACHED_VERSION}" || -f "${OUTPUT_DIR}/rke2.linux-${ARCH}.tar.gz" ]]; then
+    echo "  [reset]  cached artifacts are for '${CACHED_VERSION:-unknown}', expected '${RKE2_VERSION}'"
+  fi
+  rm -f \
+    "${OUTPUT_DIR}/rke2.linux-${ARCH}.tar.gz" \
+    "${OUTPUT_DIR}/rke2-images.linux-${ARCH}.tar.zst" \
+    "${OUTPUT_DIR}/sha256sum-${ARCH}.txt"
+fi
 
 retry_download() {
   local url="$1" dest="$2" file_label="$3"
@@ -82,6 +95,7 @@ done
 
 popd > /dev/null
 echo "  [ok] Checksums verified"
+printf '%s\n' "${RKE2_VERSION}" > "${VERSION_MARKER}"
 
 echo ""
 echo "==> Artifacts saved to: ${OUTPUT_DIR}"
