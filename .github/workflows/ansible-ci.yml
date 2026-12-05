@@ -75,21 +75,32 @@ jobs:
       - name: Install Ansible
         run: pip install "ansible>=2.14"
 
-      - name: Validate inventory
+      - name: Validate inventories
         run: |
-          ansible-inventory -i inventory/inventory.yml --list > /dev/null
-          ansible-inventory -i inventory/inventory.yml --graph
+          for inv in inventory/_*.yml; do
+            echo "::group::$inv"
+            ansible-inventory -i "$inv" --list > /dev/null
+            ansible-inventory -i "$inv" --graph
+            echo "::endgroup::"
+          done
 
-      - name: Syntax check — check_connectivity
-        run: ansible-playbook --syntax-check -i inventory/inventory.yml playbooks/check_connectivity.yml
-
-      - name: Syntax check — full_rke2_config
-        run: ansible-playbook --syntax-check -i inventory/inventory.yml playbooks/full_rke2_config.yml
+      - name: Syntax check playbooks against every inventory
+        run: |
+          for inv in inventory/_*.yml; do
+            for pb in playbooks/check_connectivity.yml playbooks/full_rke2_config.yml; do
+              echo "::group::$pb with $inv"
+              ansible-playbook --syntax-check -i "$inv" "$pb"
+              echo "::endgroup::"
+            done
+          done
 
       - name: Check playbooks parse (ansible-playbook --list-tasks)
         run: |
-          ansible-playbook -i inventory/inventory.yml playbooks/check_connectivity.yml --list-tasks
-          ansible-playbook -i inventory/inventory.yml playbooks/full_rke2_config.yml --list-tasks
+          for inv in inventory/_*.yml; do
+            for pb in playbooks/check_connectivity.yml playbooks/full_rke2_config.yml; do
+              ansible-playbook -i "$inv" "$pb" --list-tasks > /dev/null
+            done
+          done
 
   shellcheck:
     if: github.event_name != 'push'
