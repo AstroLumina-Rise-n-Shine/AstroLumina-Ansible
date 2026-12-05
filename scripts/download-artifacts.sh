@@ -9,7 +9,7 @@
 #   RKE2_VERSION=v1.31.5+rke2r1 ./scripts/download-artifacts.sh
 set -euo pipefail
 
-RKE2_VERSION="${RKE2_VERSION:-v1.36.0+rke2r1}"
+RKE2_VERSION="${RKE2_VERSION:-v1.37.3+rke2r1}"
 ARCH="${ARCH:-amd64}"
 OUTPUT_DIR="${OUTPUT_DIR:-./rke2-artifacts}"
 DOWNLOAD_URL="https://github.com/rancher/rke2/releases/download/${RKE2_VERSION}"
