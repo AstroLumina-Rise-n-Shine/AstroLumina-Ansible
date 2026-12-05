@@ -1,0 +1,13 @@
+---
+all:
+  children:
+    control_planes:
+      hosts:
+        rke2-qm-stg-cp-01:
+          ansible_host: 192.168.100.220
+    workers:
+      hosts:
+        rke2-qm-stg-wk-01:
+          ansible_host: 192.168.100.221
+        rke2-qm-stg-wk-02:
+          ansible_host: 192.168.100.222
