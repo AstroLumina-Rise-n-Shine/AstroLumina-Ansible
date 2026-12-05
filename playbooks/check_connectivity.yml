@@ -1,6 +1,7 @@
 ---
 # Usage:
-#   ansible-playbook playbooks/check_connectivity.yml
+#   ansible-playbook playbooks/check_connectivity.yml -i inventory/_local_dev.yml
+#   ansible-playbook playbooks/check_connectivity.yml -i inventory/_remote_prd.yml
 
 - name: Display all variables per host (group_vars + host_vars)
   hosts: all

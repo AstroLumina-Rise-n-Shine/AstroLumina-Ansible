@@ -1,10 +1,10 @@
 ---
-# Usage:
-#   ansible-playbook playbooks/full_rke2_config.yml
-#   ansible-playbook playbooks/full_rke2_config.yml --tags display_variables
-#   ansible-playbook playbooks/full_rke2_config.yml --tags prerequisites
-#   ansible-playbook playbooks/full_rke2_config.yml --tags server
-#   ansible-playbook playbooks/full_rke2_config.yml --tags agent
+# Usage (pick the inventory matching platform × environment):
+#   ansible-playbook playbooks/full_rke2_config.yml -i inventory/_local_dev.yml
+#   ansible-playbook playbooks/full_rke2_config.yml -i inventory/_remote_prd.yml --tags prerequisites
+#   ansible-playbook playbooks/full_rke2_config.yml -i inventory/_local_stg.yml --tags server
+#   ansible-playbook playbooks/full_rke2_config.yml -i inventory/_remote_dev.yml --tags agent
+# (`<repo>/AstroLumina-Terraform/tf.sh <platform> <env> ansible-inventory` prints the path)
 
 - name: Display all variables per host (group_vars + host_vars)
   hosts: all
